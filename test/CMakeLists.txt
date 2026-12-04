@@ -54,7 +54,13 @@ set(SRC
   tests.cpp filter_tests.cpp
   navutil_base_tests.cpp
   route_point_tests.cpp
+  farled_alarms_tests.cpp
+  ${CMAKE_SOURCE_DIR}/gui/src/farled_alarms.cpp
   ${CMAKE_SOURCE_DIR}/cli/api_shim.cpp
+)
+set_source_files_properties(
+  farled_alarms_tests.cpp ${CMAKE_SOURCE_DIR}/gui/src/farled_alarms.cpp
+  PROPERTIES INCLUDE_DIRECTORIES ${CMAKE_SOURCE_DIR}/gui/include/gui
 )
 
 if ("${OCPN_WX_VERSION}" GREATER_EQUAL 32)

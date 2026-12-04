@@ -2,14 +2,8 @@
 # yamllint disable rule:truthy
 name: Doxygen
 
-on:
-  workflow_run:
-    # Must restrict to given workflows:
-    # https://github.com/community/community/discussions/16059
-    workflows: [MacOS, Windows, linux]
-    types: [completed]
-    tags:
-      - '**'
+# Farled: upstream workflow, only run by hand in this fork.
+'on':
   workflow_dispatch:
 
 env: 

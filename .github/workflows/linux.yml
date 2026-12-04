@@ -2,17 +2,9 @@
 # yamllint disable rule:line-length
 name: Linux build
 
-on:
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - 'manual/**'
-  pull_request:
-    branches:
-      - master
-    paths-ignore:
-      - 'manual/**'
+# Farled: upstream workflow, only run by hand in this fork.
+'on':
+  workflow_dispatch:
 
 env:
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)

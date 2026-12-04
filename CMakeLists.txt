@@ -802,6 +802,8 @@ message(STATUS "*** Will install to ${CMAKE_INSTALL_PREFIX}  ***")
 set(GUI_HDR_DIR ${CMAKE_SOURCE_DIR}/gui/include/gui)
 set(GUI_HDRS
     ${GUI_HDR_DIR}/about_frame.h
+    ${GUI_HDR_DIR}/farled.h
+    ${GUI_HDR_DIR}/farled_alarms.h
     ${GUI_HDR_DIR}/about_frame_impl.h
     ${GUI_HDR_DIR}/about.h
     ${GUI_HDR_DIR}/abstract_chart.h
@@ -955,6 +957,8 @@ set(GUI_SRC
     ${GUI_SRC_DIR}/color_handler.cpp
     ${GUI_SRC_DIR}/compass.cpp
     ${GUI_SRC_DIR}/concanv.cpp
+    ${GUI_SRC_DIR}/farled_alarms.cpp
+    ${GUI_SRC_DIR}/farled_ui.cpp
     ${GUI_SRC_DIR}/config_mgr.cpp
     ${GUI_SRC_DIR}/connection_edit.cpp
     ${GUI_SRC_DIR}/conn_edit_commons.cpp

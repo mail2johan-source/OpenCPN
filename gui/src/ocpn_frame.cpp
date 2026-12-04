@@ -131,6 +131,7 @@
 #include "N2KParser.h"
 #include "navutil.h"
 #include "ocpn_aui_manager.h"
+#include "farled.h"
 #include "ocpn_frame.h"
 #include "ocpn_platform.h"
 #include "ocpn_plugin.h"
@@ -1093,6 +1094,7 @@ void MyFrame::SetAndApplyColorScheme(ColorScheme cs) {
       s = GLOBAL_COLOR_SCHEME_DUSK;
   }
   g_pi_manager->SetColorSchemeForAllPlugIns(s);
+  farled::ApplyColorScheme(cs);
 }
 
 void MyFrame::ApplyGlobalColorSchemetoStatusBar() {
@@ -1512,6 +1514,7 @@ void MyFrame::OnExit(wxCommandEvent &event) {
 }
 
 void MyFrame::OnCloseWindow(wxCloseEvent &event) {
+  farled::Shutdown();
   //    It is possible that double clicks on application exit box could cause
   //    re-entrance here Not good, and don't need it anyway, so simply return.
   if (b_inCloseWindow) {
@@ -5647,6 +5650,7 @@ void MyFrame::OnFrameTimer1(wxTimerEvent &event) {
   SendFixToPlugins();
   ProcessAnchorWatch();
   ProcessLogAndBells();
+  farled::OnTimer();
 
   if (ShouldRestartTrack()) TrackDailyRestart();
 

@@ -2,8 +2,8 @@
 
 name: Windows
 
+# Farled: upstream workflow, only run by hand in this fork.
 'on':
-  # Win32 is not supported anymore, kept buildable on demand only
   workflow_dispatch:
 
 env:

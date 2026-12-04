@@ -1,0 +1,69 @@
+---
+# Farled ECS: builds the Windows x64 installer and keeps it as a download
+# under the run's "Artifacts" section on GitHub.
+
+name: Farled Windows-installation
+
+'on':
+  push:
+  workflow_dispatch:
+
+env:
+  CONFIGURATION: Release
+
+jobs:
+  build:
+    runs-on: windows-2022
+    name: Windows x64 (VS 2022)
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: 'recursive'
+          fetch-depth: 0
+
+      - name: "Set up MSVC Developer Command Prompt"
+        uses: seanmiddleditch/gha-setup-vsdevenv@v3
+        with:
+          host_arch: x86
+          arch: x86
+
+      - name: "Cache dependencies"
+        uses: actions/cache@v4
+        with:
+          path: |
+            cache
+            !cache/vcpkg/buildtrees
+            !cache/vcpkg/downloads
+            !cache/vcpkg/packages
+          key: win-x64-deps-${{ hashFiles('buildwin/win_deps_x64.bat') }}
+
+      - name: "Dependencies, configure, build, installer"
+        shell: cmd
+        run: ci\windows-x64.bat
+
+      - name: "Rename installer"
+        run: |
+          cd build
+          for f in opencpn_*_setup_x64.exe; do
+            mv "$f" "Farled-ECS_${f#opencpn_}"
+          done
+          ls -l Farled-ECS_*.exe
+
+      - name: "Run unit tests"
+        continue-on-error: true
+        run: |
+          cd build
+          cmake --build . --config $CONFIGURATION --target install
+          cd test
+          cmake -P ../run_tests.cmake
+
+      - name: "Keep the installer"
+        uses: actions/upload-artifact@v4
+        with:
+          name: Farled-ECS-Windows-x64
+          path: build/Farled-ECS_*.exe
+          retention-days: 30

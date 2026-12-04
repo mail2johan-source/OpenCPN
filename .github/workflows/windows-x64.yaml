@@ -2,18 +2,9 @@
 
 name: Windows-x64
 
+# Farled: upstream workflow, only run by hand in this fork.
 'on':
-  push:
-    branches:
-      - master
-      - v5.14.x
-    paths-ignore:
-      - 'buildandroid/**'
-  pull_request:
-    branches:
-      - master
-    paths-ignore:
-      - 'buildandroid/**'
+  workflow_dispatch:
 
 env:
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)

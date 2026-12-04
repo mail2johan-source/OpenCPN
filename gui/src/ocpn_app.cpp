@@ -164,6 +164,7 @@ void gdk_window_set_override_redirect(GdkWindow *window,
 #include "navutil.h"
 #include "ocpn_app.h"
 #include "ocpn_aui_manager.h"
+#include "farled.h"
 #include "ocpn_frame.h"
 #include "ocpn_platform.h"
 #include "o_senc.h"
@@ -1465,7 +1466,7 @@ void MyApp::BuildMainFrame() {
 
   // Strip the commit SHA number from the string to be shown in frame title.
   wxString short_version_name = wxString(PACKAGE_VERSION).BeforeFirst('+');
-  wxString myframe_window_title = wxString("OpenCPN " + short_version_name);
+  wxString myframe_window_title = farled::ProductName();
 
   if (g_bportable) {
     myframe_window_title += _(" -- [Portable(-p) executing from ");
@@ -1510,6 +1511,8 @@ void MyApp::BuildMainFrame() {
   gFrame->ApplyGlobalSettings(false);  // done once on init with resize
   gFrame->SetAllToolbarScale();
   gFrame->SetAndApplyColorScheme(global_color_scheme);
+  farled::Init(gFrame);
+  farled::ApplyColorScheme(global_color_scheme);
   if (g_bframemax) gFrame->Maximize(true);
 
 #ifdef __ANDROID__

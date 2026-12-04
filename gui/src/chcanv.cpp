@@ -72,6 +72,7 @@
 #include "canvas_options.h"
 #include "chartdb.h"
 #include "chartimg.h"
+#include "farled.h"
 #include "chcanv.h"
 #include "ch_info_win.h"
 #include "cm93.h"  // for chart outline draw
@@ -2713,6 +2714,9 @@ void ChartCanvas::OnKeyDown(wxKeyEvent &event) {
   if (SendKeyEventToPlugins(event))
     return;  // PlugIn did something, and does not want the canvas to do
              // anything else
+
+  // Farled workstation hotkeys take precedence over the OpenCPN defaults.
+  if (farled::HandleKey(this, event)) return;
 
   bool b_handled = false;
 

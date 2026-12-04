@@ -1,12 +1,9 @@
 ---
 # yamllint disable rule:truthy
 
-on:
-  workflow_run:
-    # Must restrict to given workflows:
-    # https://github.com/community/community/discussions/16059
-    workflows: [MacOS, Windows]
-    types: [completed]
+# Farled: upstream workflow, only run by hand in this fork.
+'on':
+  workflow_dispatch:
 
 env:
   CONCLUSION: ${{ github.event.workflow_run.conclusion }}
