@@ -51,12 +51,11 @@
 #include "farled.h"
 #include "farled_alarms.h"
 #include "navutil.h"
+#include "ocpn_aui_manager.h"
 #include "ocpn_frame.h"
 #include "config.h"
 
 #define S(s) wxString::FromUTF8(s)
-
-extern wxAuiManager* g_pauimgr;
 
 namespace farled {
 
