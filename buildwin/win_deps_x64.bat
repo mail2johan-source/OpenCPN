@@ -116,8 +116,14 @@ if not exist "%dest%\include\lzma" mkdir "%dest%\include\lzma"
 xcopy "%vcpkg%\include\lzma" "%dest%\include\lzma"  /I /s /y /q
 
 : zlib real names, per the Curl.cmake edit above
-copy "%vcpkg%\lib\z.lib" "%dest%\"
-copy "%vcpkg%\bin\z.dll" "%dest%\"
+:: zlib 1.4 (vcpkg, Dec 2026) renamed z.lib/z.dll to libz.lib/libz*.dll.
+:: Copy whichever names exist; keep a z.lib copy that FindZLIB finds.
+if exist "%vcpkg%\lib\z.lib" copy "%vcpkg%\lib\z.lib" "%dest%\"
+if exist "%vcpkg%\lib\libz.lib" copy "%vcpkg%\lib\libz.lib" "%dest%\"
+if exist "%vcpkg%\lib\libz.lib" copy "%vcpkg%\lib\libz.lib" "%dest%\z.lib"
+if exist "%vcpkg%\bin\z.dll" copy "%vcpkg%\bin\z.dll" "%dest%\"
+for %%F in ("%vcpkg%\bin\libz*.dll" "%vcpkg%\bin\zlib*.dll") do copy "%%~F" "%dest%\"
+dir "%vcpkg%\bin\*.dll"
 copy "%vcpkg%\include\zlib.h" "%dest%\include"
 copy "%vcpkg%\include\zconf.h" "%dest%\include"
 
