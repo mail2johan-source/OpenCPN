@@ -1,7 +1,0 @@
-fastapi>=0.110
-uvicorn>=0.27
-# Endast för riktig Visma-koppling (Windows, via Visma ADK:s .NET-wrapper):
-# pythonnet>=3.0
-# För tester:
-# pytest
-# httpx
